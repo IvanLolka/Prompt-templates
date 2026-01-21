@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "PromptTemplates",
+  "version": "2.0",
+  "description": "хранение и использование шаблонов промптов",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PromptTemplates"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "open-popup-window": {
+      "suggested_key": {
+        "default": "Alt+V"
+      },
+      "description": "Открыть окно PromptTemplates"
+    }
+  },
+  "icons": {
+    "128": "icon128.png"
+  },
+  "permissions": ["storage", "activeTab", "tabs", "downloads"]
+}

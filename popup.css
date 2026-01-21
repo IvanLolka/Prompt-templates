@@ -1,0 +1,786 @@
+:root {
+    --bg-primary: #212529;
+    --bg-secondary: #343a40;
+    --text-primary: #f8f9fa;
+    --text-secondary: #adb5bd;
+    --border: #495057;
+    --accent: rgb(255, 119, 34);
+    --accent-hover: #d65600;
+    --shadow: rgba(0, 0, 0, 0.3);
+    --shadow-modal: rgba(0, 0, 0, 0.6);
+    --success: #198754;
+    --danger: #dc3545;
+}
+
+[data-theme="light"] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --border: #dee2e6;
+    --accent: rgb(255, 119, 34);
+    --accent-hover: #d65600;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --shadow-modal: rgba(0, 0, 0, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body {
+    width: 600px;
+    height: 500px;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+}
+
+header {
+    margin-bottom: 15px;
+}
+
+.header-top {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.search-options {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* Кастомная галочка */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    position: relative;
+}
+
+.checkbox-label.small {
+    font-size: 13px;
+}
+
+.checkbox-label input[type="checkbox"] {
+    opacity: 0;
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+.checkbox-label .checkmark {
+    width: 18px;
+    height: 18px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkmark {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.checkbox-label .checkmark::after {
+    content: "✓";
+    color: white;
+    font-size: 12px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkmark::after {
+    opacity: 1;
+}
+
+/* ========== Кастомная стрелка через .select-wrapper ========== */
+.select-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 140px; /* ширина по умолчанию */
+    vertical-align: top;
+}
+
+.select-wrapper select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 100%;
+    padding: 8px 36px 8px 12px; /* отступ справа для стрелки */
+    border-radius: 8px;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    /* убираем фоновые стрелки/градиенты */
+    background-image: none !important;
+    /* для плавности */
+    transition: border-color 0.2s;
+}
+
+/* Скрываем нативную стрелку в IE/Edge */
+.select-wrapper select::-ms-expand {
+    display: none;
+}
+
+/* Кастомная стрелка — псевдоэлемент у обёртки */
+.select-wrapper::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    top: 45%;
+    right: 12px; /* выровнено с отступом у select */
+    width: 6px;
+    height: 6px;
+    border: solid var(--text-secondary);
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-50%) rotate(45deg);
+    transition: border-color 0.2s;
+}
+
+/* стрелка при фокусе */
+.select-wrapper select:focus + ::after,
+.select-wrapper select:hover + ::after {
+    border-color: var(--accent);
+}
+
+/* Убедимся, что в .select-or-input стрелка тоже в нужном месте */
+.select-or-input .select-wrapper select {
+    padding: 8px 36px 8px 12px; /* тот же отступ */
+}
+
+.select-or-input .select-wrapper::after {
+    right: 12px; /* тот же отступ */
+}
+
+.controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+#searchBox {
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    transition: box-shadow 0.2s;
+}
+
+#searchBox:focus {
+    box-shadow: 0 0 0 3px rgba(255, 119, 34, 0.25);
+}
+
+#categoryFilter, #sortFilter {
+    max-width: 140px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#resetFilter, #themeToggle, #infoBtn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#resetFilter:hover, #themeToggle:hover, #infoBtn:hover {
+    background-color: var(--bg-secondary);
+}
+
+.section {
+    margin-bottom: 20px;
+}
+
+.section.hidden {
+    display: none;
+}
+
+h3 {
+    margin: 10px 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.templates-grid, .category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.template-item {
+    flex: 0 0 auto;
+    width: fit-content;
+    max-width: 280px;
+    min-width: 120px;
+    padding: 12px 15px;
+    background-color: var(--bg-secondary);
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.template-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px var(--shadow);
+}
+
+.template-item.copied {
+    border-color: var(--success);
+    background-color: rgba(25, 135, 84, 0.1);
+}
+
+.template-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.template-header .name {
+    font-weight: 500;
+    font-size: 14px;
+    word-break: break-word;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-grow: 1;
+    margin-right: 5px;
+    line-height: 1.2;
+}
+
+.template-header .actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.template-header .fav-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: var(--text-secondary);
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.template-header .fav-btn:hover {
+    color: var(--accent);
+}
+
+.template-header .fav-btn:hover {
+    color: var(--accent);
+}
+
+.add-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.add-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--shadow-modal);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal:not(.hidden) {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background-color: var(--bg-primary);
+    padding: 25px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 10px 30px var(--shadow);
+}
+
+.close, .close-info {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+.close:hover, .close-info:hover {
+    color: var(--danger);
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.modal-content ul {
+    padding-left: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#templateName, #templateContent, #templateDescription {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: inherit;
+}
+
+#templateContent, #templateDescription {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.category-input {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 10px 0 15px;
+}
+
+.category-input label {
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+/* Обертка для select и input категории */
+.select-or-input {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+}
+
+.select-or-input label {
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.select-or-input select,
+.select-or-input input {
+    flex: 1;
+    max-width: 150px; /* Ограничение ширины */
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.select-or-input select {
+    padding: 8px 36px 8px 12px; /* согласуем с .select-wrapper */
+}
+
+/* Кастомные кнопки */
+.modal-content .buttons-container {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+#saveTemplateBtn {
+    padding: 10px 16px;
+    background-color: var(--success);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    flex: 1;
+    margin-right: 5px;
+}
+
+#saveTemplateBtn:hover {
+    background-color: #155724;
+}
+
+#deleteTemplateBtn {
+    padding: 10px 16px;
+    background-color: var(--danger);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    flex: 1;
+    margin-left: 5px;
+}
+
+#deleteTemplateBtn:hover {
+    background-color: #c82333;
+}
+
+#importExportSection {
+    padding: 15px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    background-color: var(--bg-secondary);
+}
+
+#importExportSection button, .import-btn {
+    padding: 10px 16px;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+#importExportSection button:hover, .import-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+/* ========== Кастомный скроллбар ========== */
+.container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.container::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 4px;
+}
+
+.container::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 4px;
+}
+
+.container::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-hover);
+}
+
+/* Для Firefox */
+.container {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--bg-secondary);
+}
+/* ========== Конец стилей скроллбара ========== */
+
+/* ========== Стили для кастомного окна подтверждения ========== */
+#confirmDeleteModal .modal-content {
+    background-color: var(--bg-primary);
+    padding: 25px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 10px 30px var(--shadow);
+}
+
+#confirmDeleteModal .modal-content h3 {
+    margin-top: 0;
+    font-size: 18px;
+    color: var(--text-primary);
+}
+
+#confirmDeleteModal .modal-content p {
+    margin: 10px 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+#confirmDeleteModal .buttons-container {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+#confirmDeleteModal .btn-yes {
+    padding: 10px 16px;
+    background-color: var(--danger);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    flex: 1;
+    margin-right: 5px;
+}
+
+#confirmDeleteModal .btn-yes:hover {
+    background-color: #c82333;
+}
+
+#confirmDeleteModal .btn-no {
+    padding: 10px 16px;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    flex: 1;
+    margin-left: 5px;
+}
+
+#confirmDeleteModal .btn-no:hover {
+    background-color: var(--border);
+}
+
+.empty-state {
+    width: 100%;
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* === Новая система навигации (Drill-down) === */
+
+/* Сетка папок на главном экране */
+.folders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 8px;
+    padding: 5px;
+}
+
+.folder-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    gap: 5px;
+    min-height: 70px;
+}
+
+.folder-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px var(--shadow);
+    background-color: var(--bg-secondary);
+}
+
+.folder-card .folder-icon {
+    font-size: 24px;
+    margin-bottom: 0;
+}
+
+.folder-card .name {
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--text-primary);
+    word-break: break-word;
+    line-height: 1.2;
+}
+
+.folder-card .count {
+    font-size: 10px;
+    color: var(--text-secondary);
+    background: var(--bg-primary);
+    padding: 2px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.folder-card.favorites {
+    background-color: rgba(255, 119, 34, 0.1); /* Легкий оттенок акцента */
+    border-color: var(--accent);
+    order: -1; /* Всегда первая */
+}
+
+/* Шапка навигации внутри папки */
+.nav-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.nav-header:hover {
+    background-color: var(--border);
+    border-color: var(--accent);
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-header:hover .back-btn {
+    color: var(--accent);
+    background-color: var(--bg-secondary);
+}
+
+.nav-title {
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+}
+
+/* Сетка шаблонов (универсальная) */
+.templates-grid-view {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 8px;
+    padding: 5px;
+}
+
+.templates-grid-view .template-item {
+    width: 100%;
+    max-width: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+    min-height: 70px;
+    margin-bottom: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--bg-secondary);
+    justify-content: space-between;
+}
+
+.templates-grid-view .template-item:last-child {
+    border-bottom: 1px solid var(--border);
+}
+
+.templates-grid-view .template-item:hover {
+    background-color: var(--bg-secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px var(--shadow);
+    border-color: var(--accent);
+    z-index: 1;
+}
+
+.templates-grid-view .template-header {
+    margin-bottom: 5px;
+    width: 100%;
+}
+
+.templates-grid-view .actions {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.templates-grid-view .template-item:hover .actions {
+    opacity: 1;
+}

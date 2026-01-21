@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PromptTemplates</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <input type="text" id="searchBox" placeholder="🔍 Поиск по названию и промпту...">
+        <div class="search-options">
+          <label class="checkbox-label small">
+            <input type="checkbox" id="searchInDescription">
+            <span class="checkmark"></span>
+            Искать по описанию
+          </label>
+        </div>
+        <div class="controls">
+          <div class="select-wrapper">
+            <select id="categoryFilter">
+              <option value="">Все категории</option>
+            </select>
+          </div>
+
+          <div class="select-wrapper">
+            <select id="sortFilter">
+              <option value="default">Сортировка</option>
+              <option value="name-asc">По названию (А-Я)</option>
+              <option value="name-desc">По названию (Я-А)</option>
+              <option value="date-asc">По дате (старые)</option>
+              <option value="date-desc">По дате (новые)</option>
+            </select>
+          </div>
+
+          <button id="resetFilter" title="Сбросить фильтр">🔄</button>
+          <button id="themeToggle" title="Переключить тему">☀️</button>
+          <button id="infoBtn" title="Информация">ℹ️</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="favoritesSection" class="section hidden">
+      <h3>⭐ Избранные</h3>
+      <div id="favoritesList" class="templates-grid"></div>
+    </div>
+
+    <div id="templatesList"></div>
+
+    <button id="addTemplateBtn" class="add-btn">+</button>
+  </div>
+
+  <div id="editModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3 id="modalTitle">Добавить шаблон</h3>
+      <input type="text" id="templateName" placeholder="Название шаблона (макс. 30 символов)" maxlength="30" required>
+      <textarea id="templateContent" placeholder="Текст шаблона" required></textarea>
+      <textarea id="templateDescription" placeholder="Описание (необязательно)"></textarea>
+      <div class="category-input">
+        <label>Категория:</label>
+        <div class="select-or-input">
+          <div class="select-wrapper">
+            <select id="templateCategory">
+              <option value="">Без категории</option>
+            </select>
+          </div>
+          <span class="or-text">или</span>
+          <input type="text" id="newCategoryInput" placeholder="новая (макс. 24)" maxlength="24">
+        </div>
+      </div>
+      <label class="checkbox-label">
+        <input type="checkbox" id="isFavorite">
+        <span class="checkmark"></span>
+        В избранное
+      </label>
+      <div class="buttons-container">
+        <button id="saveTemplateBtn">Сохранить</button>
+        <button id="deleteTemplateBtn">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmDeleteModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Подтверждение удаления</h3>
+      <p>Вы уверены, что хотите удалить этот шаблон?</p>
+      <div class="buttons-container">
+        <button id="confirmDeleteYes" class="btn-yes">Да</button>
+        <button id="confirmDeleteNo" class="btn-no">Нет</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="infoModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-info">&times;</span>
+      <h3>ℹ️ Информация</h3>
+      <ul>
+        <li>Левый клик — скопировать шаблон в буфер обмена</li>
+        <li>Правый клик — редактировать шаблон</li>
+        <li>Горячая клавиша: <strong>Alt + V</strong> — открыть окно расширения</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="importExportSection">
+    <button id="exportBtn">📤 Экспорт</button>
+    <label for="importFile" class="import-btn">📥 Импорт</label>
+    <input type="file" id="importFile" accept=".json" style="display: none;">
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
